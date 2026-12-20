@@ -1,8 +1,12 @@
 // A small articulated portrait for this cover. Units are in the drawing's
-// 1123 x 794 coordinate system. The print and the navigation stay stationary.
+// 1123 x 794 coordinate system. The layout and the navigation stay stationary.
 (() => {
   'use strict';
   const wrap = document.querySelector('.cover');
+  const mast = document.querySelector('.home-nav');
+  const pin = () => mast.classList.toggle('pinned',window.scrollY>6);
+  window.addEventListener('scroll',pin,{passive:true});
+  pin();
   const stage = document.getElementById('stage');
   const art = document.querySelector('.art');
   const play = document.querySelector('.replay');
@@ -16,7 +20,7 @@
   const smooth = n => {n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)};
   const ramp = (t,a,b)=>smooth((t-a)/(b-a));
   const range = (lo,hi)=>lo+(hi-lo)*Math.random();
-  let sx,sy,w,h,ox,oy,z,dpi,compact,renderer;
+  let sx,sy,w,h,ox,oy,z,dpi,renderer;
   let still=pref.matches, visible=true, last=null, raf=null;
   // One continuous contour through the jaw, hood and torso. There is no
   // moving cut across the neck. Three texels per unit retain the ink edges.
@@ -73,27 +77,22 @@
     b.fillStyle='white'; b.fillRect(0,0,w,h);
     b.save(); b.translate(ox,oy); b.scale(z,z);
     b.drawImage(art,0,0,W,H);
-    // The printed title bracket moves with the live type on the web.
+    // Remove the empty bracket baked into the print artwork.
     b.fillStyle='white'; b.fillRect(0,0,176,440);
-    const extra=ox/z, gap=oy/z;
-    if(!compact && extra>1){
+    if(oy>=0){
+      // Align the manga screen tone with the viewport edge in portrait.
+      b.fillRect(-1,-2,W+2,111);
+      const width=Math.max(0,Math.min(.28*w,w-236))/z;
+      if(width>0)b.drawImage(art,910*sx,2*sy,184*sx,103*sy,(w-ox)/z-width,-oy/z,width,width*103/184);
+    }
+    const extra=ox/z;
+    if(extra>0){
       b.fillRect(-extra-2,447,extra+157,346);
       dots(b,-extra-1,466,153,709);
       const left=76-extra;
       line(b,'M'+left+' 714H177 M'+left+' 735H177','#464545',1.5);
       dots(b,left+12,738,152,793);
       line(b,'M'+(-extra)+' 793H162','#222',1.9);
-    }
-    if(!compact && gap>1) {
-      // Keep the upper edge of the room flush with a taller browser.
-      b.fillStyle='white'; b.fillRect(0,-gap,1123,106+gap);
-      b.drawImage(art,860*sx,0,263*sx,106*sy,860,-gap,263,106);
-    }
-    if(compact) {
-      b.fillStyle='white'; b.fillRect(-1,-1,W+2,110);
-      if(w/h>=.75) {
-        b.drawImage(art,861*sx,0,262*sx,105*sy,(w-ox)/z-236,-oy/z,236,95);
-      }
     }
     // Extend only the short background strokes that can be revealed by
     // shifting a shoulder. The rest of the room stays exactly as drawn.
@@ -107,19 +106,17 @@
   function layout(){
     w=wrap.clientWidth; h=wrap.clientHeight;
     if(!w||!h)return;
-    const ratio=w/h;
-    compact=ratio<=1.10;
     dpi=Math.min(window.devicePixelRatio||1,2.3,Math.sqrt(5400000/(w*h)));
     for(const buf of [stage,paper]){
       buf.width=Math.round(w*dpi); buf.height=Math.round(h*dpi);
     }
-    z=compact ? (ratio<.75 ? .90*h : Math.max(.88*h,1.10*w))/W : Math.min(w/W,h/H);
-    ox=compact ? w/2-W*z*(ratio<.75?.58:.50) : w-W*z;
-    oy=h-H*z;
+    // Measure the full-bleed static artwork so it can turn into the live
+    // portrait in place, including after an orientation change.
+    const frame=art.getBoundingClientRect(), view=wrap.getBoundingClientRect();
+    z=frame.width/W;
+    ox=frame.left-view.left;
+    oy=frame.top-view.top;
     Object.assign(play.style,{left:(ox+606*z)+'px',top:(oy+189*z)+'px',width:249*z+'px',height:263*z+'px'});
-    const width=compact?Math.min(w*.99,h*.55):Math.min(w,h*1.62);
-    wrap.style.setProperty('--tw',width+'px');
-    wrap.style.setProperty('--inset',compact?(ratio<.75?(w-width)/2:w*.04)+'px':(w-width)*.13+'px');
     paintRoom();
     renderer.resize();
     draw();
