@@ -1,49 +1,45 @@
 (() => {
-  const cover = document.querySelector('.cover');
-  const art = cover.querySelector('.art');
-  const replay = cover.querySelector('.replay');
-  const wechat = cover.querySelector('.wechat');
-  const notice = cover.querySelector('.notice');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let clearNotice;
-
-  cover.classList.add('js', 'play');
-  // Decode the large drawing separately so slow connections never delay the name.
-  function reveal() {
-    cover.classList.remove('waiting');
-    cover.classList.add('ink');
-  }
-  if (art.complete) {
-    reveal();
-  } else {
-    cover.classList.add('waiting');
-    art.addEventListener('load', reveal, { once: true });
-    art.addEventListener('error', () => cover.classList.remove('waiting'), { once: true });
-  }
-
-  replay.addEventListener('click', () => {
-    if (reduced.matches || !art.naturalWidth) return;
-    cover.classList.remove('play', 'ink');
-    // Start the title and illustration on the same animation frame.
-    void cover.offsetWidth;
-    cover.classList.add('play', 'ink');
+  const message = document.querySelector('.message');
+  let timer;
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        message.textContent = '微信号已复制';
+      } catch {
+        message.textContent = button.dataset.copy;
+        const range = document.createRange();
+        range.selectNodeContents(message);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      timer = setTimeout(() => { message.textContent = ''; }, 2800);
+    });
   });
-
-  wechat.addEventListener('click', async () => {
-    clearTimeout(clearNotice);
-    const handle = wechat.textContent;
-    try {
-      await navigator.clipboard.writeText(handle);
-      notice.textContent = '微信号已复制';
-    } catch {
-      // Keep the exact ID selectable when the browser disables clipboard access.
-      notice.textContent = handle;
-      const range = document.createRange();
-      range.selectNodeContents(notice);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
+  const choices = document.querySelectorAll('.choices button');
+  choices.forEach(button => button.addEventListener('click', () => {
+    for (const option of choices) {
+      option.setAttribute('aria-pressed', String(option === button));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
     }
-    clearNotice = setTimeout(() => { notice.textContent = ''; }, 2800);
-  });
+  }));
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  if (!links.length) return;
+  const sections = links.map(a => document.querySelector(a.hash));
+  const update = () => {
+    const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    sections.forEach((section,i) => {
+      if (section.getBoundingClientRect().top < innerHeight*.36) current=i;
+    });
+    if(atEnd) current=sections.length-1;
+    links.forEach((a,i) => {
+      if (i === current) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', update, {passive:true});
+  update();
 })();

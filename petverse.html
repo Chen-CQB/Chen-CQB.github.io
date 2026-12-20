@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="从宠物信息录入到对话修改路线，我把携宠出游的关键步骤做成了可操作的小程序原型。">
+  <title>Petverse 旅行家 · 陈庆博求职作品集</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/chapters.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="cover.css?v=2">
+  
+  <script src="cover.js?v=2" defer></script>
+</head>
+<body id="top">
+  <header class="mast">
+    <a class="brand" href="index.html" aria-label="陈庆博，回到首页">CQB<span>.</span></a>
+    <nav aria-label="主导航"><a href="index.html#work">项目</a><a href="index.html#experience">经历</a><a href="index.html#about">关于我</a><a href="index.html#contact">联系</a></nav>
+  </header>
+  <main class="inside study">
+    <div class="index"><a href="index.html#work">← 返回项目</a><span>01 / 04</span></div>
+    <section class="opening">
+      <div>
+        <div class="meta">2025　/　AI 产品策划</div>
+        <h1>Petverse 旅行家</h1>
+        <p class="lead">带宠物去旅行，怎样把零散攻略变成一份行程？</p>
+        <p>从宠物信息录入到对话修改路线，我把携宠出游的关键步骤做成了可操作的小程序原型。</p>
+        <p class="role">产品策划、交互设计与原型开发</p>
+      </div>
+      <figure><div class="panel panel-0"></div><figcaption>AI 辅助绘制的场景示意</figcaption></figure>
+    </section>
+    <section class="results" aria-label="成果概览">
+      <div><strong>3 位</strong><span>Coze 智能向导</span></div>
+      <div><strong>3 篇</strong><span>公众号首批内容</span></div>
+    </section>
+    <section class="story">
+      <article><h2>01　先把宠物的需求问清楚</h2><p>一家酒店允许带宠物，不代表沿途的交通和景点也合适。我把携宠出游拆成行程、资源、应急、补给和个性化需求五个方面，把宠物信息、目的地与预算放在生成行程之前。</p></article>
+      <article><h2>02　让旅客能接着问、接着改</h2><p>我在 Coze 里整理了宠物友好住宿、交通、景点与养护资料，为「喵喵、汪汪、啾啾」设计对话流程。遇到路线调整和日常养护两类问题，向导会分别进入行程规划与知识问答流程。</p></article>
+      <div class="example">
+        <h3>行程原型的四步操作</h3>
+        <div class="choices"><button type="button" aria-controls="step0" aria-pressed="true">录入信息</button><button type="button" aria-controls="step1" aria-pressed="false">查看行程</button><button type="button" aria-controls="step2" aria-pressed="false">对话调整</button><button type="button" aria-controls="step3" aria-pressed="false">进入预订</button></div>
+        <div class="step" id="step0"><h4>选择宠物，填写目的地与预算。</h4><p>把宠物条件放在行程生成之前。</p></div>
+        <div class="step" id="step1" hidden><h4>把交通、住宿和可携宠的景点串成一天。</h4><p>让分散的信息出现在同一个行程里。</p></div>
+        <div class="step" id="step2" hidden><h4>想把下午的景点换到户外。</h4><p>在对话里调整已有路线，保留其他安排。</p></div>
+        <div class="step" id="step3" hidden><h4>核对行程，进入对应的预订页面。</h4><p>原型演示到预订页面，不涉及真实支付。</p></div>
+      </div>
+      <article><h2>03　把一趟旅行走通</h2><p>我先在 Figma 里画出交互流程，再借助 Codex 等工具独立开发小程序 Demo，串起信息录入、行程概览、对话调整和预订页面。我还为公众号写了首批内容，分别介绍产品、携宠出游场景和用户访谈。</p></article>
+    </section>
+    <a class="next" href="voyager.html"><span>下一个项目 / NEXT</span><strong>滴滴自动驾驶 ↗</strong></a>
+  </main>
+  <footer id="contact">
+    <div class="inside">
+      <div class="index"><span>04 / CONTACT</span><a href="#top">回到顶部 ↑</a></div>
+      <h2>联系我<span>.</span></h2>
+      <div class="channels">
+        <div>微信<button data-copy="chenqingbo55" title="复制微信号">chenqingbo55 <span>复制</span></button></div>
+        <div>电话<a href="tel:18500841838">185 0084 1838 ↗</a></div>
+        <div>GITHUB<a href="https://github.com/Chen-CQB" target="_blank" rel="noopener">Chen-CQB ↗</a></div>
+      </div>
+      <div class="colophon"><span>© 2026 陈庆博</span><span>CHEN QINGBO</span></div>
+    </div>
+  </footer>
+  <output class="message" role="status" aria-live="polite"></output>
+</body>
+</html>

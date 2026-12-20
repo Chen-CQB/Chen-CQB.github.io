@@ -3,42 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="陈庆博求职作品集 · 互联网与 AI 产品运营、营销。">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="陈庆博，中国传媒大学视觉传达设计专业。互联网与 AI 产品运营、用户运营及市场营销项目。">
   <title>陈庆博求职作品集 · Career Portfolio</title>
+  <link rel="icon" href="data:,">
   <link rel="preload" href="assets/cover.png" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="cover.css">
-  <script src="cover.js" defer></script>
+  <link rel="stylesheet" href="cover.css?v=2">
+  <script src="motion.js?v=2" defer></script>
+  <script src="cover.js?v=2" defer></script>
 </head>
-<body>
-  <main class="viewport" aria-label="陈庆博的个人作品集">
-    <div class="cover">
+<body id="top">
+  <header class="mast">
+    <a class="brand" href="#top" aria-label="陈庆博，回到首页">CQB<span>.</span></a>
+    <nav aria-label="主导航"><a href="#work">项目</a><a href="#experience">经历</a><a href="#about">关于我</a><a href="#contact">联系</a><button hidden type="button" class="motion-control" aria-label="暂停插画动画"></button></nav>
+  </header>
+  <main>
+    <section class="cover" aria-label="个人作品集封面">
       <div class="scene">
-        <div class="illustration">
-          <img class="art" src="assets/cover.png" width="3508" height="2480" fetchpriority="high"
-               alt="黑白漫画中，陈庆博站在书架与画板前，回头眨眼微笑。">
-          <div class="tone top" aria-hidden="true"></div>
-          <div class="tone side" aria-hidden="true"></div>
-          <div class="signature" aria-hidden="true"></div>
-          <div class="flash" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="blink" aria-hidden="true"></div>
-        </div>
-        <button class="replay" type="button" aria-label="重播开屏动画" title="重播开屏动画"></button>
+        <img class="art" src="assets/cover.png" fetchpriority="high" alt="陈庆博在书架前回头微笑的黑白漫画">
+        <canvas id="stage" aria-hidden="true"></canvas>
+        <button class="replay" type="button" aria-label="和画中的陈庆博打招呼" title="点我打个招呼"></button>
       </div>
-      <header class="copy">
+      <div class="copy">
         <h1 class="line title"><img src="assets/title.svg" alt="陈庆博求职作品集"></h1>
         <p class="line career" lang="en"><img src="assets/career.svg" alt="Career Portfolio"></p>
         <p class="line operations" lang="en"><img src="assets/operations.svg" alt="Operations / Marketing"></p>
         <p class="line internet" lang="en"><img src="assets/internet.svg" alt="Internet / AI Products"></p>
         <div class="line contact" role="group" aria-label="联系方式">
           <img src="assets/contact.svg" alt="">
-          <button class="wechat" type="button" aria-label="复制微信号 chenqingbo55" title="复制微信号">chenqingbo55</button>
-          <a class="phone" href="tel:18500841838" aria-label="拨打电话 18500841838" title="拨打电话">18500841838</a>
-          <output class="notice" role="status" aria-live="polite"></output>
+          <button type="button" data-copy="chenqingbo55" class="wechat" aria-label="复制微信号 chenqingbo55" title="复制微信号">chenqingbo55</button>
+          <a class="phone" href="tel:18500841838" aria-label="拨打 18500841838" title="拨打电话">18500841838</a>
         </div>
-        <p class="line intent"><img src="assets/intent.svg" alt="求职意向 / 互联网 / AI / 产品运营和营销"></p>
-      </header>
-    </div>
+        <p class="line intent"><img src="assets/intent.svg" alt="求职意向 / 互联网 / AI / 产品运营与营销"></p>
+        <a class="jump" href="#work">查看项目 <span>↓</span></a>
+      </div>
+    </section>
+    <section class="inside block" id="work">
+      <div class="index"><span>01 / SELECTED WORK</span><span>2025 — 2026</span></div>
+      <h2>代表项目<sup>04</sup></h2>
+      <div class="projects">
+        <a class="project" href="petverse.html">
+          <div class="panel panel-0" aria-hidden="true"></div>
+          <div class="meta"><span>01　/　AI 产品策划</span><span>2025</span></div>
+          <h3>Petverse 旅行家 <span>↗</span></h3>
+          <p>带宠物去旅行，怎样把零散攻略变成一份行程？</p>
+        </a>
+        <a class="project" href="voyager.html">
+          <div class="panel panel-1" aria-hidden="true"></div>
+          <div class="meta"><span>02　/　产品市场传播</span><span>2026</span></div>
+          <h3>滴滴自动驾驶 <span>↗</span></h3>
+          <p>同一辆无人车，怎么讲给乘客和行业客户听？</p>
+        </a>
+        <a class="project" href="soarmote.html">
+          <div class="panel panel-2" aria-hidden="true"></div>
+          <div class="meta"><span>03　/　跨境电商运营</span><span>2026</span></div>
+          <h3>SOARMOTE <span>↗</span></h3>
+          <p>从八万多条评论里，找到一张餐桌的卖点</p>
+        </a>
+        <a class="project" href="cities.html">
+          <div class="panel panel-3" aria-hidden="true"></div>
+          <div class="meta"><span>04　/　AI 文旅体验</span><span>2025</span></div>
+          <h3>千城千面 <span>↗</span></h3>
+          <p>把一张会剧透的任务卡，变成随行的智能向导</p>
+        </a>
+      </div>
+      <p class="note">项目封面为 AI 辅助绘制的场景插图。</p>
+    </section>
+    <section class="inside block" id="experience">
+      <div class="index"><span>02 / EXPERIENCE</span><span>2025 — NOW</span></div>
+      <div class="split">
+        <h2>实习经历<sup>06</sup></h2>
+        <div class="jobs">
+          <article class="job">
+            <time>2026.12 至今</time>
+            <div><h3>滴滴专车</h3><strong>产品与用户运营实习生</strong><p>在专车事业部体验管理组参与服务体验创新，关注乘客从叫车到行程结束的使用体验。</p></div>
+          </article>
+          <article class="job">
+            <time>2026</time>
+            <div><h3>滴滴自动驾驶</h3><strong>市场与品牌战略实习生</strong><p>参与 Robotaxi 路测外拍与量产交付传播，独立负责春节红包封面从需求确认到上线复盘。</p></div>
+          </article>
+          <article class="job">
+            <time>2025</time>
+            <div><h3>星巴克公益基金会</h3><strong>品牌公益传播实习生</strong><p>参与运营「未来星社区」，围绕老龄友好、环境友好等议题制作二十余篇图文，协助制作三支视频。</p></div>
+          </article>
+          <article class="job">
+            <time>2025</time>
+            <div><h3>哔哩哔哩</h3><strong>公益频道运营实习生</strong><p>参与哔哩哔哩公益频道运营，负责志愿服务相关活动的策划，协助团队完成活动执行。</p></div>
+          </article>
+          <article class="job">
+            <time>2025</time>
+            <div><h3>知乎</h3><strong>盐言内容运营实习生</strong><p>优化五十余篇选题，把核心看点写进开篇三行，相关内容的首屏阅读率平均提升 32%。</p></div>
+          </article>
+          <article class="job">
+            <time>2025</time>
+            <div><h3>阳狮集团</h3><strong>媒介策划实习生</strong><p>在上海盛世长城参与品牌媒介策划，协助梳理不同渠道的投放安排。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="inside block" id="about">
+      <div class="index"><span>03 / ABOUT</span><span>BEIJING, CN</span></div>
+      <div class="split">
+        <h2>关于我</h2>
+        <div class="bio">
+          <h3>你好，我是陈庆博。</h3>
+          <p>我在中国传媒大学学习视觉传达设计，预计 2028 年毕业。目前在滴滴专车做产品与用户运营实习，参与服务体验创新。</p>
+          <p>我喜欢从一个具体的问题开始。带狗出门的人会在哪一步放弃行程？准备买餐桌的人，怎样才能知道家里还剩多少空间？</p>
+          <p>我会把访谈和评论里的线索整理成需求，再用交互原型、商品页或一支短片去回应。接下来，我想继续做互联网和 AI 产品的运营与营销。</p>
+          <a class="ink-link" href="#contact">联系我 ↓</a>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer id="contact">
+    <div class="inside">
+      <div class="index"><span>04 / CONTACT</span><a href="#top">回到顶部 ↑</a></div>
+      <h2>联系我<span>.</span></h2>
+      <div class="channels">
+        <div>微信<button data-copy="chenqingbo55" title="复制微信号">chenqingbo55 <span>复制</span></button></div>
+        <div>电话<a href="tel:18500841838">185 0084 1838 ↗</a></div>
+        <div>GITHUB<a href="https://github.com/Chen-CQB" target="_blank" rel="noopener">Chen-CQB ↗</a></div>
+      </div>
+      <div class="colophon"><span>© 2026 陈庆博</span><span>CHEN QINGBO</span></div>
+    </div>
+  </footer>
+  <output class="message" role="status" aria-live="polite"></output>
 </body>
 </html>
