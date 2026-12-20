@@ -1,38 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My first styled page</title>
-  <!-- CSS 样式保存在同一文件夹的 mystyle.css 中。 -->
-  <link rel="stylesheet" href="mystyle.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="陈庆博求职作品集 · 互联网与 AI 产品运营、营销。">
+  <title>陈庆博求职作品集 · Career Portfolio</title>
+  <link rel="preload" href="assets/cover.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="cover.css">
+  <script src="cover.js" defer></script>
 </head>
-
 <body>
-
-<!-- Site navigation menu -->
-<ul class="navbar">
-  <li><a href="exercise3.html">Home page</a></li>
-  <li><a href="musings.html">Musings</a></li>
-  <li><a href="town.html">My town</a></li>
-  <li><a href="links.html">Links</a></li>
-</ul>
-
-<!-- Main content -->
-<h1>My first styled page</h1>
-
-<p>Welcome to my styled page!</p>
-
-<p>It lacks images, but at least it has style.
-And it has links, even if they don't go
-anywhere&hellip;</p>
-
-<p>There should be more here, but I don't know
-what yet.</p>
-
-<!-- Sign and date the page, it's only polite! -->
-<address>Made 5 April 2004<br>
-  by myself.</address>
-
+  <main class="viewport" aria-label="陈庆博的个人作品集">
+    <div class="cover">
+      <div class="scene">
+        <div class="illustration">
+          <img class="art" src="assets/cover.png" width="3508" height="2480" fetchpriority="high"
+               alt="黑白漫画中，陈庆博站在书架与画板前，回头眨眼微笑。">
+          <div class="tone top" aria-hidden="true"></div>
+          <div class="tone side" aria-hidden="true"></div>
+          <div class="signature" aria-hidden="true"></div>
+          <div class="flash" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="blink" aria-hidden="true"></div>
+        </div>
+        <button class="replay" type="button" aria-label="重播开屏动画" title="重播开屏动画"></button>
+      </div>
+      <header class="copy">
+        <h1 class="line title"><img src="assets/title.svg" alt="陈庆博求职作品集"></h1>
+        <p class="line career" lang="en"><img src="assets/career.svg" alt="Career Portfolio"></p>
+        <p class="line operations" lang="en"><img src="assets/operations.svg" alt="Operations / Marketing"></p>
+        <p class="line internet" lang="en"><img src="assets/internet.svg" alt="Internet / AI Products"></p>
+        <div class="line contact" role="group" aria-label="联系方式">
+          <img src="assets/contact.svg" alt="">
+          <button class="wechat" type="button" aria-label="复制微信号 chenqingbo55" title="复制微信号">chenqingbo55</button>
+          <a class="phone" href="tel:18500841838" aria-label="拨打电话 18500841838" title="拨打电话">18500841838</a>
+          <output class="notice" role="status" aria-live="polite"></output>
+        </div>
+        <p class="line intent"><img src="assets/intent.svg" alt="求职意向 / 互联网 / AI / 产品运营和营销"></p>
+      </header>
+    </div>
+  </main>
 </body>
 </html>

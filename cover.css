@@ -1,0 +1,236 @@
+* { box-sizing: border-box; }
+html, body, h1, p { margin: 0; }
+body { background: #fff; color: #1e1e1e; font-family: system-ui, sans-serif; }
+button, a { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px dashed #262626; outline-offset: 4px; }
+
+.viewport {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cover {
+  position: relative;
+  width: min(100%, 195vh);
+  width: min(100%, 195svh);
+  aspect-ratio: 1122.52 / 793.7;
+  margin-block: auto;
+  flex: none;
+  isolation: isolate;
+}
+.scene, .illustration, .art, .copy { position: absolute; inset: 0; }
+.art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Text outlines retain the exact Noto Sans HK and SC forms from the cover.
+   Coordinates use the ink bounds rather than the text layer's line box. */
+.copy { pointer-events: none; }
+.line {
+  position: absolute;
+  left: calc(var(--x) / 1122.52 * 100%);
+  top: calc(var(--y) / 793.7 * 100%);
+  width: calc(var(--w) / 1122.52 * 100%);
+  line-height: 1;
+}
+.line img { width: 100%; height: auto; display: block; }
+.title      { --x: 95.18;  --y: 85.29;   --w: 553; }
+.career     { --x: 92.784; --y: 174.192; --w: 444; --delay: .26s; }
+.operations { --x: 95.32;  --y: 235.686; --w: 335; --delay: .43s; }
+.internet   { --x: 95.908; --y: 266.834; --w: 263; --delay: .50s; }
+.contact    { --x: 96.392; --y: 325.464; --w: 338; --delay: .66s; z-index: 1; }
+.intent     { --x: 96.392; --y: 351.416; --w: 283; --delay: .72s; }
+
+.contact button, .contact a {
+  position: absolute;
+  top: -50%;
+  bottom: -26%;
+  pointer-events: auto;
+  color: transparent;
+  font-size: 0;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.wechat { left: 24%; width: 43%; }
+.phone { left: 69%; width: 30%; }
+.contact :is(a, button)::after {
+  content: "";
+  position: absolute;
+  inset: auto 2% 7% 2%;
+  height: 1px;
+  background: #666;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s;
+}
+.contact :is(a, button):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.notice {
+  position: absolute;
+  left: 46%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  font: 13px/1.4 system-ui, sans-serif;
+  color: #fff;
+  background: #222;
+  padding: 6px 10px;
+  white-space: nowrap;
+  pointer-events: auto;
+  user-select: all;
+}
+.notice:empty { display: none; }
+.replay {
+  position: absolute;
+  left: 55%; top: 24%;
+  width: 20%; height: 32%;
+  border-radius: 50%;
+  touch-action: manipulation;
+  display: none;
+}
+.js .replay { display: block; }
+
+/* The mobile layout keeps the same headline and contact lettering readable
+   above the portrait. The scene is framed around the character's face. */
+@media (max-aspect-ratio: 11/10) {
+  .cover { width: 100%; height: 100%; aspect-ratio: auto; }
+  .scene {
+    width: 95svh;
+    aspect-ratio: 1122.52 / 793.7;
+    inset: auto auto 0 50%;
+    transform: translateX(-59%);
+    clip-path: inset(13.6% 0 0);
+  }
+  .copy {
+    inset: 7% auto auto 50%;
+    width: min(100%, 56svh);
+    aspect-ratio: 390 / 264;
+    transform: translateX(-50%);
+  }
+  .copy::before, .copy::after {
+    content: "";
+    position: absolute;
+    border: solid #242424;
+    border-width: 1.5px 0 1.5px 1.5px;
+    width: 4%; left: 4.2%; top: 0; bottom: 0;
+  }
+  .copy::after { top: 69%; bottom: auto; left: 9%; width: 10%; border-width: 1.5px 0 0; }
+  .line { left: 9.3%; }
+  .title      { top: 7%;   width: 84.2%; }
+  .career     { top: 26%;  width: 68%; }
+  .operations { top: 43%;  width: 63%; }
+  .internet   { top: 53%;  width: 50%; }
+  .contact    { top: 78%;  width: 84%; }
+  .intent     { top: 89%;  width: 70.3%; }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 11/10) {
+  .scene {
+    width: max(95svh, 112vw);
+    transform: translateX(-50%);
+    clip-path: polygon(15% 13.6%, 100% 13.6%, 100% 100%, 0 100%, 0 53%, 15% 53%);
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    right: 0; top: 0;
+    width: 23%; aspect-ratio: 2.45;
+    background: url(assets/cover.png) right top / 435% auto no-repeat;
+  }
+  .copy { top: 5%; left: 4%; transform: none; width: 56svh; }
+}
+
+/* Animation layers sit on top of the original, unmodified illustration. */
+.tone, .signature, .flash, .blink {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+.tone { background: #fff; }
+.tone.top { inset: 0 0 auto auto; width: 23.3%; height: 13.6%; transform-origin: top right; }
+.tone.side { inset: 58% auto auto 0; width: 13.9%; height: 31.7%; transform-origin: bottom left; }
+.signature {
+  left: 34.7%; top: 46.75%; width: 14.4%; height: 3.55%;
+  transform: rotate(-8deg);
+  background: #292622;
+  mask-image: linear-gradient(transparent, black 23%, black 77%, transparent);
+  transform-origin: right;
+}
+.flash {
+  left: 53.35%; top: 39%;
+  width: 4.2%; aspect-ratio: 1;
+  color: #222;
+}
+.flash i {
+  position: absolute;
+  width: 70%; height: 76%;
+  background: currentColor;
+  clip-path: polygon(50% 0,59% 37%,100% 50%,59% 60%,50% 100%,40% 60%,0 50%,40% 38%);
+}
+.flash i:nth-child(2) { width: 32%; height: 33%; left: -23%; top: -20%; }
+.flash i:nth-child(3) { width: 22%; height: 24%; left: 68%; top: 65%; }
+.blink {
+  left: 66.05%; top: 40.27%; width: 4.35%; height: 2.65%;
+  background: white;
+  clip-path: ellipse(52% 49%);
+}
+.blink::after {
+  content: "";
+  position: absolute;
+  inset: 0 7% 22% 4%;
+  border-radius: 50%;
+  border-bottom: max(1.5px, .26vw) solid #231f20;
+  transform: rotate(5deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waiting .illustration { visibility: hidden; }
+  .play .title { animation: headline .63s cubic-bezier(.23,.77,.25,1) backwards; }
+  .play .line:not(.title) { animation: row .49s var(--delay) cubic-bezier(.2,.8,.2,1) backwards; }
+  .ink .illustration { animation: ink .87s cubic-bezier(.32,.7,.25,1) backwards; }
+  .ink .tone { animation: stipple .6s .57s steps(10) backwards; }
+  .ink .tone.side { animation-delay: .34s; }
+  .ink .signature { animation: autograph .51s .77s ease-in-out backwards; }
+  .ink .flash { animation: glint 6.8s 1.05s infinite; }
+  .ink .blink { animation: blink 6.8s 1.05s infinite; }
+}
+@keyframes headline {
+  from { clip-path: inset(0 100% 0 0); transform: translateY(14%); }
+  to { clip-path: inset(0); transform: translateY(0); }
+}
+@keyframes row {
+  from { opacity: 0; transform: translateY(55%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ink {
+  from { clip-path: polygon(0 0,0 0,0 0,0 0,0 0,0 0,0 0); }
+  47% { clip-path: polygon(0 0,100% 0,100% 20%,62% 59%,73% 53%,5% 100%,0 100%); }
+  to { clip-path: polygon(0 0,100% 0,100% 100%,100% 100%,100% 100%,100% 100%,0 100%); }
+}
+@keyframes stipple {
+  from { visibility: visible; clip-path: inset(0); }
+  to { visibility: visible; clip-path: inset(0 0 100% 0); }
+}
+@keyframes autograph {
+  from { visibility: visible; clip-path: inset(0); }
+  to { visibility: visible; clip-path: inset(0 0 0 100%); }
+}
+@keyframes glint {
+  0%, 11%, 100% { visibility: hidden; transform: scale(0) rotate(-20deg); }
+  1% { visibility: visible; }
+  4.8% { visibility: visible; transform: scale(1.14) rotate(7deg); }
+  7% { visibility: visible; transform: scale(.82) rotate(4deg); }
+  10.9% { visibility: visible; transform: scale(0) rotate(13deg); }
+}
+@keyframes blink {
+  0%, 46%, 48.1%, 100% { visibility: hidden; }
+  46.01%, 48% { visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .replay { display: none; }
+  .contact :is(a, button)::after { transition: none; }
+}
